@@ -29,6 +29,8 @@ npm run build
 
 Then load the `dist` folder as an unpacked extension. Chrome 124 or newer is required.
 
+> **Tip:** Every time you edit source files and run `npm run build`, open `chrome://extensions`, click the **Reload** icon on the ApplyFill card, and refresh your test tab to pick up the changes.
+
 After loading the extension for the first time, you can reload it whenever you rebuild:
 
 1. Run `npm run build` to generate the updated `dist` folder.
