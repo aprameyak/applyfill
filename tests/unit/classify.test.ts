@@ -50,6 +50,12 @@ describe("classify", () => {
     expect(key(`<label for="a">Cover letter</label><input id="a" type="file">`)).toBe("file.coverLetter");
   });
 
+  it("maps ambiguous or abbreviated label phrasing", () => {
+    expect(key(`<label for="a">Given name</label><input id="a">`)).toBe("personal.firstName");
+    expect(key(`<label for="a">Phone #</label><input id="a">`)).toBe("personal.phone");
+    expect(key(`<label for="a">Current Zip</label><input id="a">`)).toBe("personal.postalCode");
+  });
+
   it("returns null for unknown questions", () => {
     expect(key(`<label for="a">What is your favorite color?</label><input id="a">`)).toBeNull();
   });
