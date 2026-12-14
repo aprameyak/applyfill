@@ -112,7 +112,10 @@ export function Popup() {
           )}
         </div>
       )}
-      <p className="mt-3 text-xs text-gray-500">Nothing is submitted. Review each field before you apply.</p>
+      <p className="mt-3 text-xs text-gray-500">
+        Shortcut: <kbd className="rounded border px-1">Alt+Shift+F</kbd> fills the page without opening this popup.
+      </p>
+      <p className="mt-1 text-xs text-gray-500">Nothing is submitted. Review each field before you apply.</p>
     </div>
   );
 }
