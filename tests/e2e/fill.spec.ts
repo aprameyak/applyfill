@@ -96,6 +96,16 @@ test("fills fields inside open shadow roots", async () => {
   await page.close();
 });
 
+test("fills ARIA combobox patterns, both input- and div-based", async () => {
+  await seeded();
+  const page = await context.newPage();
+  await page.goto("/combobox.html");
+  await page.getByRole("button", { name: "Fill application" }).click();
+  await expect(page.locator("#country")).toHaveValue("United States of America", { timeout: 15_000 });
+  await expect(page.locator("#state")).toHaveText("Maryland");
+  await page.close();
+});
+
 test("never submits the form", async () => {
   await seeded();
   const page = await context.newPage();

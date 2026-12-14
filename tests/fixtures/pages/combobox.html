@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><title>Apply (combobox)</title></head>
+<body>
+<h1>Apply</h1>
+<form id="app" onsubmit="return false">
+  <div><label for="first_name">First Name</label><input id="first_name"></div>
+  <div><label for="email">Email</label><input id="email" type="email"></div>
+  <div>
+    <label for="country">Country</label>
+    <input id="country" role="combobox" aria-expanded="false" aria-controls="country-list" aria-autocomplete="list" autocomplete="off">
+    <ul id="country-list" role="listbox" hidden></ul>
+  </div>
+  <div>
+    <label for="state" id="state-label">State</label>
+    <div id="state" role="combobox" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="state-label" aria-controls="state-list" tabindex="0"></div>
+    <ul id="state-list" role="listbox" hidden></ul>
+  </div>
+  <button type="submit" id="submit">Submit Application</button>
+</form>
+<script>
+const all = { country: ["Canada", "Mexico", "United Kingdom", "United States of America"], state: ["California", "Maryland", "New York", "Texas"] };
+
+function wire(inputId, listId, key) {
+  const input = document.getElementById(inputId);
+  const list = document.getElementById(listId);
+  const isText = input.tagName === "INPUT";
+  const render = (query) => {
+    list.innerHTML = "";
+    all[key].filter((v) => v.toLowerCase().includes((query ?? "").toLowerCase())).forEach((v) => {
+      const li = document.createElement("li");
+      li.setAttribute("role", "option");
+      li.textContent = v;
+      li.addEventListener("mousedown", (e) => e.preventDefault());
+      li.addEventListener("click", () => {
+        if (isText) input.value = v;
+        else input.textContent = v;
+        input.setAttribute("aria-expanded", "false");
+        list.hidden = true;
+      });
+      list.append(li);
+    });
+    input.setAttribute("aria-expanded", "true");
+    list.hidden = false;
+  };
+  input.addEventListener("click", () => render(isText ? input.value : ""));
+  input.addEventListener("focus", () => render(isText ? input.value : ""));
+  if (isText) input.addEventListener("input", () => render(input.value));
+}
+
+wire("country", "country-list", "country");
+wire("state", "state-list", "state");
+</script>
+</body>
+</html>
