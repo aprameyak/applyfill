@@ -14,6 +14,10 @@ export async function launch(): Promise<{ context: BrowserContext; extensionId: 
   let [worker] = context.serviceWorkers();
   if (!worker) worker = await context.waitForEvent("serviceworker");
   const extensionId = new URL(worker.url()).host;
+  // The extension opens its options page on install; close it so it can't hijack a test's first navigation.
+  const findOptions = () => context.pages().find((p) => p.url().startsWith(`chrome-extension://${extensionId}/`));
+  for (let i = 0; i < 50 && !findOptions(); i++) await new Promise((r) => setTimeout(r, 100));
+  await findOptions()?.close();
   return { context, extensionId };
 }
 
