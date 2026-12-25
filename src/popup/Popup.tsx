@@ -52,16 +52,18 @@ export function Popup() {
       setBusy(false);
       return;
     }
+    let failed = false;
     try {
       await chrome.storage.session.remove(`report:${tab.id}`);
       await chrome.tabs.sendMessage(tab.id, { type: "fill" });
     } catch {
+      failed = true;
       setMsg("No application fields found. If you just installed the extension, reload the page.");
     }
     await new Promise((r) => setTimeout(r, 300));
     const next = flatten(await getReports(tab.id));
     setRows(next);
-    if (!next.length && !msg) setMsg("No application fields found on this page.");
+    if (!next.length && !failed) setMsg("No application fields found on this page.");
     setBusy(false);
   }
 
